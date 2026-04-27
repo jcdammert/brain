@@ -6,7 +6,7 @@ Personal mind-organization app. Infinite canvas of draggable thought bubbles wit
 
 - Next.js 16 (App Router) + TypeScript + Tailwind v4
 - Vercel Postgres + Drizzle ORM
-- Clerk auth
+- Single-user (no auth) — every row owned by `johann`
 - Framer Motion + lucide-react
 
 ## Local setup
@@ -14,7 +14,7 @@ Personal mind-organization app. Infinite canvas of draggable thought bubbles wit
 ```bash
 npm install
 cp .env.example .env.local
-# fill in POSTGRES_URL, NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY, CLERK_SECRET_KEY
+# fill in POSTGRES_URL
 
 # create the schema in your Postgres instance
 npx drizzle-kit push
@@ -26,9 +26,7 @@ npm run dev
 
 1. Import this repo on Vercel.
 2. Add the **Vercel Postgres** integration — it auto-injects `POSTGRES_URL`.
-3. Add Clerk env vars from the dashboard.
-4. After first deploy, run `npx drizzle-kit push` against the production DB
-   (or use `drizzle-kit migrate` with the SQL files under `drizzle/`).
+3. Pull the env locally and push the schema: `vercel env pull .env.local && npx drizzle-kit push`.
 
 ## Keyboard
 

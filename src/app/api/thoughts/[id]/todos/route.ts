@@ -1,10 +1,9 @@
-import { auth } from "@clerk/nextjs/server";
+import { getUserId } from "@/lib/auth";
 import { NextResponse } from "next/server";
 import { addTodo } from "@/lib/db/queries";
 
 export async function POST(req: Request, { params }: { params: Promise<{ id: string }> }) {
-  const { userId } = await auth();
-  if (!userId) return new NextResponse("Unauthorized", { status: 401 });
+  const userId = getUserId();
   const { id } = await params;
   const { text } = await req.json();
   if (!text?.trim()) return new NextResponse("text required", { status: 400 });

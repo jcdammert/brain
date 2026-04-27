@@ -15,7 +15,6 @@ import {
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
-import { UserButton } from "@clerk/nextjs";
 import type { ClientThought } from "@/lib/types";
 import { PALETTE, SIZES, getContrast, type Size } from "@/lib/utils";
 import { useThoughts } from "@/lib/useThoughts";
@@ -273,9 +272,6 @@ export function BrainCanvas() {
               <span><kbd>double-click</kbd> empty → new thought</span>
             </div>
           )}
-          <div className="flex items-center rounded-full border border-[#e5dfd3] bg-white/90 px-2 py-1 backdrop-blur-md">
-            <UserButton />
-          </div>
         </div>
       </div>
 
